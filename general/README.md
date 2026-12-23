@@ -1,8 +1,10 @@
 # general-design-skill
 
-A platform-agnostic design skill: layout and interface principles that work
-for web, Android, desktop, dashboards, documents, and slides — no Apple
-platform assumptions.
+An Apple-inspired design skill for other platforms: Apple's design language
+— clarity, deference to content, depth, large titles, grouped rounded
+surfaces, translucent materials, generous whitespace — translated to web,
+Android, Windows, dashboards, documents, and slides, while keeping each
+host platform's behavior native.
 
 `SKILL.md` in this folder covers hierarchy, grouping and alignment, grid and
 spacing systems, typography, color and WCAG contrast, progressive disclosure,

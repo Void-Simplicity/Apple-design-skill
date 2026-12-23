@@ -1,15 +1,23 @@
 ---
 name: general-design
-description: Design and review layouts and interfaces on any platform — web, Android, desktop, cross-platform apps, dashboards, documents, and slides. Use when designing, critiquing, or refactoring a layout for hierarchy, grid and spacing, typography, color and contrast, grouping, responsive behavior, accessibility, interaction states, and consistency, without assuming Apple platforms or Apple Human Interface Guidelines.
+description: Design and review layouts and interfaces on non-Apple platforms — web, Android, Windows, cross-platform apps, dashboards, documents, and slides — with an Apple-inspired aesthetic. Use when designing, critiquing, or refactoring a layout for Apple-like clarity, deference to content, depth and materials, large titles, grouped lists, generous whitespace, rounded corners, translucency, hierarchy, responsive behavior, and accessibility, translated to platforms where Apple Human Interface Guidelines do not literally apply.
 ---
 
-# General Design Skill
+# General Design Skill — Apple-Inspired, Any Platform
 
-A platform-agnostic layout and interface design skill. It keeps the universal
-principles behind good layout — hierarchy, grouping, alignment, progressive
-disclosure, adaptivity — and drops platform-specific rules (size classes,
-Dynamic Type, Liquid Glass, safe-area insets) in favor of their general
-equivalents (breakpoints, text scaling, viewport insets, design tokens).
+Design for non-Apple platforms (web, Android, Windows, cross-platform) with
+an Apple-inspired aesthetic: the look and feel people associate with Apple
+software, translated to platforms where the Human Interface Guidelines do
+not literally apply.
+
+The goal is *Apple-like*, not an iOS clone. Borrow the design language —
+clarity, deference to content, depth, generous whitespace, large titles,
+grouped inset lists, soft materials, springy motion — while keeping the
+host platform's behavior honest: native back navigation, keyboard shortcuts,
+window controls, text input, and accessibility APIs stay platform-native.
+Never fake an iOS status bar, Dynamic Island, or Apple logos, and do not use
+SF Symbols or other Apple assets where their license does not allow it;
+match their style with your own or properly licensed icons instead.
 
 Use the Apple-specific sibling skill instead when the target is explicitly
 iOS, iPadOS, macOS, tvOS, visionOS, or watchOS.
@@ -21,6 +29,49 @@ iOS, iPadOS, macOS, tvOS, visionOS, or watchOS.
 - Reviewing an existing layout for clarity, hierarchy, and consistency
 - Making a layout responsive across viewport widths and input methods
 - Building or extending a design system: tokens, spacing, type scale, states
+
+## The Apple-inspired aesthetic
+
+Translate these qualities, in this priority order:
+
+1. **Clarity** — Text is legible at every size, icons are precise, and
+   adornment never competes with function. If an element does not help
+   understanding, remove it.
+2. **Deference** — The interface defers to content. Chrome (bars, panels,
+   buttons) is quiet, translucent, or absent; content fills the space.
+   Backgrounds are near-white or soft gray in light mode, true dark gray —
+   not blue-gray — in dark mode.
+3. **Depth** — Layering communicates hierarchy: content sits on grouped
+   surfaces, controls float above content with soft shadows and backdrop
+   blur, sheets and popovers rise above everything. Motion shows where a
+   layer came from.
+4. **Generous whitespace and large titles** — Screens open with a large,
+   bold, tightly-tracked title, then settle into content. Margins are wide
+   (16–20 px on phones, more on desktop); density is lower than Material or
+   Fluent defaults. When in doubt, add space, not lines.
+5. **Grouped, rounded surfaces** — Related rows live in inset grouped lists
+   and cards with large continuous corner radii (about 10–16 px for cards,
+   fully rounded pill shapes for primary buttons and segmented controls).
+   Hairline separators (1 px, low-opacity) divide rows inside a group;
+   whitespace separates groups.
+6. **Restrained color** — Mostly neutral grays; one vivid accent (Apple-like
+   blue by default) reserved for interactive elements and the primary
+   action. System-style semantic colors for success, warning, and danger.
+   Colorful icon tiles or tinted glyphs provide the only splashes of color.
+7. **Materials over flat fills** — Toolbars, tab bars, and floating controls
+   use translucency with backdrop blur and a hairline edge, so content
+   scrolling beneath stays faintly visible. Avoid heavy drop shadows and
+   saturated solid bars.
+8. **Springy, physical motion** — Transitions ease like springs, sheets
+   slide up and can be dragged away, lists rubber-band at the edges where
+   the platform allows. Motion is quick, interruptible, and never decorative
+   for its own sake.
+
+What to avoid when aiming for this aesthetic: Material-style floating action
+buttons and ripple-heavy surfaces, Fluent-style acrylic-everything and sharp
+small radii, dense enterprise grids with visible cell borders, heavy
+gradients, and drop shadows on every card. Keep the host platform's
+*behavior*; change the *visual language*.
 
 ## Core principles
 
@@ -59,6 +110,10 @@ iOS, iPadOS, macOS, tvOS, visionOS, or watchOS.
 
 - Use a type scale (e.g. 12 / 14 / 16 / 20 / 24 / 32 / 40) instead of
   arbitrary sizes. Limit a screen to 3–4 sizes and 2 weights.
+- For the Apple-like feel, use a clean humanist sans stack
+  (`-apple-system, "SF Pro", Inter, "Segoe UI", Roboto, sans-serif` as
+  licensing allows), semibold large titles with slightly tight letter
+  spacing, and regular-weight body text in near-black or soft gray.
 - Body text at least 16px on web; line height around 1.4–1.6 for paragraphs,
   tighter (1.1–1.25) for headings.
 - Left-align body text in LTR languages; avoid justified text on screen.
@@ -78,6 +133,10 @@ iOS, iPadOS, macOS, tvOS, visionOS, or watchOS.
   everything is accent-colored, nothing stands out.
 - Design dark mode as its own palette (softer blacks, adjusted contrast),
   not an inverted afterthought.
+- Apple-like starting points: light background near #F5F5F7 with white
+  grouped surfaces; dark background near #000000–#1C1C1E with slightly
+  lighter grouped surfaces; hairlines at about 10% black/white opacity.
+  Treat these as a starting palette, then adjust for brand and contrast.
 
 ### 6. Progressive disclosure and density
 
@@ -134,9 +193,10 @@ iOS, iPadOS, macOS, tvOS, visionOS, or watchOS.
   so themes can change without renaming.
 - Icons: one family, one stroke weight, consistent sizes; pair unfamiliar
   icons with text labels.
-- When a platform has its own conventions (Material on Android, Fluent on
-  Windows, web conventions in browsers), follow them unless there is a
-  deliberate, documented reason not to. Familiar beats clever.
+- Keep the host platform's behavior conventions (back navigation, gestures,
+  keyboard shortcuts, window management, form behavior) even while the
+  visual language is Apple-inspired. Users forgive a familiar-looking app;
+  they do not forgive broken platform behavior.
 
 ## Review checklist
 
@@ -156,8 +216,12 @@ When reviewing a layout, check in this order and report issues by severity:
    labels and errors?
 9. **States** — Hover/focus/active/disabled/loading/empty/error all
    designed, with feedback for every action?
-10. **Consistency** — Reused components and tokens, platform conventions
-    respected, same words for the same things?
+10. **Consistency** — Reused components and tokens, same words for the same
+    things?
+11. **Apple-inspired feel** — Large title, generous whitespace, grouped
+    rounded surfaces, hairline separators, translucent floating controls,
+    one restrained accent, content louder than chrome? Platform behavior
+    still native, no fake iOS chrome or unlicensed Apple assets?
 
 ## Anti-patterns
 
@@ -170,11 +234,17 @@ When reviewing a layout, check in this order and report issues by severity:
 - Modal dialogs for routine tasks; confirmations for reversible actions
 - Hover-only functionality that touch and keyboard users cannot reach
 - Inventing a novel control where a standard one exists
+- Defaulting to Material or Fluent visual language when an Apple-inspired
+  look was asked for
+- Cloning iOS chrome (fake status bar, Dynamic Island, Apple logos) instead
+  of translating the aesthetic
+- Dense, border-heavy layouts with small corner radii and heavy shadows
 
 ## Relationship to platform guidelines
 
-This skill is deliberately platform-neutral. When a target platform is known,
-layer its guidelines on top: Apple Human Interface Guidelines for Apple
-platforms, Material Design for Android, Fluent for Windows, and WCAG for
-accessibility everywhere. Where they conflict with this skill, the platform
-guideline wins for that platform.
+This skill intentionally prefers an Apple-inspired aesthetic on other
+platforms. Apple Human Interface Guidelines are the aesthetic reference;
+Material Design and Fluent are references for host-platform behavior only,
+not for visual style. WCAG accessibility requirements always apply. Where
+visual style conflicts, this skill wins; where behavior, input, or
+accessibility conflicts, the host platform wins.
