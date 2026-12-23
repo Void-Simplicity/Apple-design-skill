@@ -8,11 +8,18 @@ disclosure, controls vs. content, adaptive layout across size classes and
 window sizes, safe areas, Dynamic Type, localization, and platform-specific
 rules for iOS, iPadOS, macOS, tvOS, visionOS, and watchOS.
 
+## General version
+
+[`general/SKILL.md`](general/SKILL.md) is a platform-agnostic version of this
+skill for web, Android, desktop, dashboards, documents, and slides — same
+core layout principles, without Apple-specific concepts, plus spacing and
+type systems, WCAG contrast, accessibility, and interaction states.
+
 ## Usage
 
-Give `SKILL.md` to your AI assistant as a skill, or read it as a design
-review checklist. The frontmatter `description` states when the skill should
-trigger.
+Give `SKILL.md` (or `general/SKILL.md`) to your AI assistant as a skill, or
+read it as a design review checklist. The frontmatter `description` states
+when the skill should trigger.
 
 ## Reference
 
