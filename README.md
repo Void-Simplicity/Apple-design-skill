@@ -10,10 +10,12 @@ rules for iOS, iPadOS, macOS, tvOS, visionOS, and watchOS.
 
 ## General version
 
-[`general/SKILL.md`](general/SKILL.md) is a platform-agnostic version of this
-skill for web, Android, desktop, dashboards, documents, and slides — same
-core layout principles, without Apple-specific concepts, plus spacing and
-type systems, WCAG contrast, accessibility, and interaction states.
+[`general/SKILL.md`](general/SKILL.md) brings the Apple aesthetic to other
+platforms — web, Android, Windows, dashboards, documents, and slides —
+translating Apple's design language (clarity, deference, depth, large
+titles, grouped rounded surfaces, translucent materials) while keeping host
+platform behavior native, plus spacing and type systems, WCAG contrast,
+accessibility, and interaction states.
 
 ## Usage
 
